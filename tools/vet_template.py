@@ -1,7 +1,8 @@
 """Veteran story graphic template. python3 vet_template.py <out.jpg>
 Edit CONFIG below per Veteran."""
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-import sys
+import sys, os
+REPO=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAL={ # branch: (background, accent)
  "Army":(( 18, 18, 18),(255,204,  1)),   # black & gold
  "Navy":((  0, 32, 91),(255,199, 44)),   # navy blue & gold
@@ -28,7 +29,7 @@ def build(c,out):
     x=(W-pw)//2; y=110
     d.rectangle([x-6,y-6,x+pw+5,y+ph+5],fill=ac); im.paste(p,(x,y))
     top=y+ph+45; ls=200
-    lg=Image.open(f"media/archive/Logos/{SEAL[c['branch']]}.png").convert("RGBA").resize((ls,ls),Image.LANCZOS)
+    lg=Image.open(f"{REPO}/archive/Logos/{SEAL[c['branch']]}.png").convert("RGBA").resize((ls,ls),Image.LANCZOS)
     lx=115; im.paste(lg,(lx,top),lg)
     tx=lx+ls+35; ty=top+8
     d.text((tx,ty),c["name"],font=f("Bold",58),fill=white)
